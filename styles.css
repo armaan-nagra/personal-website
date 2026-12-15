@@ -1,216 +1,391 @@
-* {
-    margin: 0;
-    padding: 0;
+/* armaann.com
+   One grid for every page: a grey key on the left, the thing itself on the right.
+   One weight, one size. Ink for names and titles, grey for everything around them. */
+
+/* Uncut Sans by Kasper Nordkvist, SIL Open Font License 1.1 (fonts/LICENSE.txt) */
+@font-face {
+    font-family: "Uncut Sans";
+    src: url("fonts/UncutSans-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Only fetched if a page actually uses <em> */
+@font-face {
+    font-family: "Uncut Sans";
+    src: url("fonts/UncutSans-RegularItalic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Registered as colours so a theme change fades instead of snapping */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f0f0ec; }
+@property --ink   { syntax: "<color>"; inherits: true; initial-value: #1c1c1a; }
+@property --text  { syntax: "<color>"; inherits: true; initial-value: #3b3b38; }
+@property --mute  { syntax: "<color>"; inherits: true; initial-value: #6b6b66; }
+@property --faint { syntax: "<color>"; inherits: true; initial-value: #878781; }
+@property --pupil { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+:root {
+    color-scheme: light;
+    --paper: #f0f0ec;
+    --ink: #1c1c1a;
+    --text: #3b3b38;
+    --mute: #6b6b66;
+    --faint: #878781;
+    --pupil: 1;   /* pupils widen in the dark... */
+    --reach: 2.3; /* ...which leaves them less room to travel */
+    --key: 7.25em;
+    transition: --paper 0.45s ease, --ink 0.45s ease, --text 0.45s ease, --mute 0.45s ease, --faint 0.45s ease,
+        --pupil 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Light is the default for everyone. Dark is a choice: clicking the eyes sets
+   data-theme="dark" on <html> (site.js) and remembers it. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #232322;
+    --ink: #e7e7e3;
+    --text: #c6c6c1;
+    --mute: #989892;
+    --faint: #6f6f69;
+    --pupil: 1.25;
+    --reach: 1.65;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
-    background-color: #000;
-    color: #d8d8d8;
-    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
-    line-height: 1.75;
-    font-size: 14px;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px 40px 60px;
+    margin: 0;
+    color: var(--mute);
+    /* Helvetica and Arial set within 1% of Uncut Sans, so lines don't re-wrap when it loads */
+    font-family: "Uncut Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    font-kerning: normal;
+    font-feature-settings: "ss02", "ss06"; /* the plain Y, y, ! and ? */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-body.site-home {
-    align-items: center;
-    padding: 40px;
-}
-
-main {
-    max-width: 680px;
-    width: 100%;
-}
-
-p {
-    margin-bottom: 1.4em;
-}
-
-strong {
-    color: #fff;
-    font-weight: 500;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #1a1a1a;
-    margin: 50px 0 35px 0;
-}
-
-a {
-    color: #777;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-a:hover {
-    color: #fff;
-}
-
-footer {
-    text-align: center;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 0;
+h1,
+h2,
+p,
+ul {
     margin: 0;
     padding: 0;
+    font: inherit;
+}
+
+ul {
     list-style: none;
-    font-size: 13px;
-    color: #444;
 }
 
-.footer-links a {
-    color: #444;
+::selection {
+    background-color: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
-.footer-links a:hover {
-    color: #fff;
+/* Page and grid */
+
+.page {
+    max-width: 45em;
+    margin: 0 auto;
+    padding: clamp(4rem, 17vh, 9.5rem) 1.5em 7rem;
 }
 
-.footer-links a:not(:last-child)::after {
-    content: '|';
-    margin: 0 0.65em;
-    color: #444;
-    pointer-events: none;
-}
-
-.post-back {
-    display: inline-block;
-    color: #555;
-    font-size: 13px;
-    margin-bottom: 2.25em;
-}
-
-.post-back:hover {
-    color: #fff;
-}
-
-.blog-heading {
-    font-size: 1em;
-    font-weight: 500;
-    color: #fff;
-    margin-bottom: 2em;
-    letter-spacing: 0.02em;
-}
-
-.post-list {
-    list-style: none;
-    margin: 0 0 0.5em;
-    padding: 0;
-}
-
-.post-list li {
-    margin-bottom: 0.85em;
-}
-
-.post-list a {
-    display: flex;
-    flex-wrap: wrap;
+.group {
+    display: grid;
+    grid-template-columns: var(--key) minmax(0, 1fr);
     align-items: baseline;
-    gap: 0.35em 1.15em;
-    color: #d8d8d8;
+    margin-top: 2em;
 }
 
-.post-list a:hover {
-    color: #fff;
-}
-
-.post-list a:hover time {
-    color: #888;
-}
-
-.post-list time {
-    flex: 0 0 auto;
-    min-width: 7.75em;
-    font-size: 13px;
-    color: #555;
-    font-variant-numeric: tabular-nums;
-}
-
-.post-list-title {
-    flex: 1 1 12em;
-    min-width: 0;
-}
-
-.post-header {
-    margin-bottom: 2em;
-}
-
-.post-title {
-    font-size: 1.05em;
-    font-weight: 500;
-    color: #fff;
-    line-height: 1.45;
-    margin-bottom: 0.5em;
-}
-
-.post-date {
-    display: block;
-    font-size: 13px;
-    color: #555;
-    font-variant-numeric: tabular-nums;
-}
-
-article.post p:last-child {
-    margin-bottom: 0;
-}
-
-.reading-intro {
-    color: #888;
-    font-size: 13px;
-    margin: -0.5em 0 2em;
-    line-height: 1.65;
-}
-
-.reading-label {
-    color: #555;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    margin: 2.25em 0 1em;
-}
-
-.reading-intro + .reading-label {
+.group:first-child {
     margin-top: 0;
 }
 
-.reading-list {
-    list-style: none;
-    margin: 0 0 0.25em;
-    padding: 0;
+.group.head + .group {
+    margin-top: 2.75em;
 }
 
-.reading-list li {
-    margin-bottom: 0.65em;
-    color: #d8d8d8;
-    line-height: 1.65;
+.key {
+    font-variant-numeric: tabular-nums;
 }
 
-.reading-list a {
-    color: #d8d8d8;
+.items {
+    display: grid;
+    row-gap: 0.55em;
 }
 
-.reading-list a:hover {
-    color: #fff;
+.items li,
+.prose p {
+    text-wrap: pretty;
 }
 
-@media (max-width: 768px) {
+.dated {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 2em;
+}
+
+.dated time {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A title too long for its row breaks into even lines rather than leaving one word behind */
+.dated a {
+    text-wrap: balance;
+}
+
+/* Names stay in one piece instead of breaking across lines */
+.items li:not(.dated) a,
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Ink */
+
+h1,
+strong,
+b,
+a {
+    color: var(--ink);
+}
+
+/* Emphasis is ink, not weight */
+strong,
+b {
+    font-weight: inherit;
+}
+
+a {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.18s ease;
+}
+
+a:hover {
+    text-decoration-color: var(--mute);
+}
+
+.key,
+.key a {
+    color: var(--mute);
+}
+
+s {
+    color: var(--faint);
+    text-decoration-thickness: 1px;
+}
+
+a:focus-visible,
+.eyes:focus-visible {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* The eyes: they watch the pointer, and a blink switches the lights */
+
+.eyes {
+    all: unset;
+    display: inline-block;
+    padding: 0.75em; /* a finger-sized target, cancelled out by the margin so nothing shifts */
+    margin: -0.75em -0.75em -0.75em calc(-0.75em - 0.6px); /* round shapes need a nudge to line up with text */
+    color: var(--ink);
+    line-height: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    view-transition-name: eyes;
+}
+
+.eyes:disabled {
+    cursor: default;
+}
+
+.eyes svg {
+    display: block;
+    width: auto;
+    height: 0.9em;
+    overflow: visible;
+    transform: translateY(0.1em); /* centre on the capitals rather than sit on the baseline */
+}
+
+/* Each eye is drawn around its own origin, so these transforms pivot on its centre */
+.eyes .eye {
+    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.eyes.is-shut .eye {
+    transform: scaleY(0.07);
+    transition: transform 0.07s ease-in;
+}
+
+.eyes .lid {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+}
+
+.eyes .pupil {
+    fill: currentColor;
+    /* At rest they look across at the name. site.js sets --x and --y to follow the pointer. */
+    transform:
+        translate(calc(var(--x, var(--reach) * 0.86) * 1px), calc(var(--y, var(--reach) * 0.3) * 1px))
+        scale(var(--pupil));
+}
+
+/* A thought */
+
+.post .date,
+.post .prose {
+    margin-top: 1.15em;
+}
+
+.prose {
+    color: var(--text);
+}
+
+.prose p + p {
+    margin-top: 1.05em;
+}
+
+.prose a {
+    text-decoration-color: var(--faint);
+}
+
+.prose a:hover {
+    text-decoration-color: var(--ink);
+}
+
+/* Moving between pages
+   Whatever appears on both pages (the eyes, the name, the thought you clicked,
+   the say hi block) travels to its new place. Everything else fades out, and the
+   new page fades in once the old one has cleared, so text never crosses text. */
+
+@view-transition {
+    navigation: auto;
+}
+
+.name {
+    view-transition-name: name;
+}
+
+.thoughts {
+    view-transition-name: thoughts;
+}
+
+.say-hi {
+    view-transition-name: say-hi;
+}
+
+/* Each thought names itself in the HTML, the same name on its own page as in the lists */
+.name,
+.thoughts,
+a[style*="view-transition-name"],
+span[style*="view-transition-name"] {
+    display: inline-block; /* a single box, so it can travel */
+}
+
+/* The travel: quick off the mark, long soft landing */
+::view-transition-group(*) {
+    animation-duration: 0.36s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The name waits a beat so it never slides across the greeting */
+::view-transition-group(name) {
+    animation-delay: 0.1s;
+    animation-duration: 0.26s;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+    height: 100%;
+    object-fit: none; /* never stretch text */
+    object-position: left top;
+    animation-duration: 0.12s;
+}
+
+/* The new page arrives once the travellers have all but landed */
+::view-transition-new(root),
+::view-transition-new(*):only-child {
+    animation-delay: 0.2s;
+    animation-duration: 0.2s;
+}
+
+/* Small screens: keys sit above their rows */
+
+@media (max-width: 36em) {
     body {
-        padding: 36px 20px 48px;
-        font-size: 14px;
+        font-size: 1rem;
     }
 
-    body.site-home {
-        padding: 30px 20px;
+    .page {
+        padding: 3.25rem 1.375rem 5rem;
+    }
+
+    .group {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .group > .key {
+        margin-bottom: 0.3em;
+    }
+
+    .group.head {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 0.7em;
+    }
+
+    .group.head > .key {
+        margin-bottom: 0;
+    }
+
+    .items li:not(.dated) a {
+        white-space: normal;
+    }
+
+    .dated {
+        column-gap: 1.25em;
+    }
+
+    .post .date {
+        margin-top: 0.15em;
+        margin-bottom: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    :root,
+    a,
+    .eyes .eye,
+    .eyes.is-shut .eye {
+        transition: none;
     }
 }

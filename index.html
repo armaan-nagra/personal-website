@@ -4,30 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Armaan</title>
+    <meta name="description" content="Hey! I'm Armaan. These days, I'm building a startup at Entrepreneurs First.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f0f0ec" data-dark="#232322">
     <link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="site.js"></script>
 </head>
-<body class="site-home">
-    <main>
-        <p>Hey! I'm <strong>Armaan</strong>. These days, I'm building a startup at <a href="https://www.joinef.com/" target="_blank"><strong>Entrepreneurs First</strong></a>. Before that, I studied CS at <a href="https://warwick.ac.uk/" target="_blank"><strong>Warwick</strong></a>, then left after 2 years to work on startups full time</p>
+<body>
+    <main class="page">
+        <header class="group head">
+            <div class="key">
+                <button class="eyes" type="button" aria-label="Switch theme" disabled>
+                    <svg viewBox="0 0 29.2 14" aria-hidden="true" focusable="false">
+                        <g transform="translate(7 7)"><g class="eye"><circle class="lid" r="6"/><circle class="pupil" r="2.6"/></g></g>
+                        <g transform="translate(22.2 7)"><g class="eye"><circle class="lid" r="6"/><circle class="pupil" r="2.6"/></g></g>
+                    </svg>
+                </button>
+            </div>
+            <h1>Hey! I’m <span class="name">Armaan</span></h1>
+        </header>
 
-        <p>Last summer, I joined <a href="https://www.ocadogroup.com/" target="_blank"><strong>Ocado Technology</strong></a> as a swe intern, working on autonomous grocery delivery for a company that quietly powers over 100 million households worldwide</p>
-        
-        <p>Before that, I explored the world of quantitative trading and finance at <a href="https://www.mlp.com/" target="_blank"><strong>Millennium</strong></a>, <a href="https://www.bankofamerica.com/" target="_blank"><strong>Bank of America</strong></a> and <a href="https://www.nomura.com/" target="_blank"><strong>Nomura</strong></a></p>
-        
-        <p>Other stints took me to Madrid for the EF Hackathon, where we built a working <a href="https://www.linkedin.com/feed/update/urn:li:activity:7327749176962826261/" target="_blank"><strong>$50 eye-tracking headset</strong></a> out of webcams and a bike helmet, and to San Francisco for <a href="https://www.linkedin.com/feed/update/urn:li:activity:7343328667348992000/" target="_blank"><strong>Y Combinator’s AI Startup School</strong></a> 🌉</p>
-        
-        <p>Back on campus, I <s>am</s> was the <strong>President</strong> of the <a href="https://www.warwickcodingsociety.com/" target="_blank"><strong> Warwick Coding Society</strong></a>, supported by sponsors like <a href="https://www.jumptrading.com/" target="_blank"><strong>Jump Trading</strong></a>, <a href="https://www.hudsonrivertrading.com/" target="_blank"><strong>Hudson River Trading</strong></a>, <a href="https://www.janestreet.com/" target="_blank"><strong>Jane Street</strong></a> and <a href="https://www.bloomberg.com/" target="_blank"><strong>Bloomberg</strong></a></p>
-        
-        <hr>
-        <footer>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="https://www.linkedin.com/in/armaan-nagra/" target="_blank" rel="noopener noreferrer">linkedin</a>
-                <a href="blog/index.html">thoughts</a>
-                <a href="reading/index.html">reading</a>
-                <a href="mailto:armaan.nagra@warwick.ac.uk">armaan.nagra@warwick.ac.uk</a>
-            </nav>
-        </footer>
+        <section class="group">
+            <h2 class="key">now</h2>
+            <ul class="items">
+                <li>building a startup at <a href="https://www.joinef.com/" target="_blank" rel="noopener noreferrer">Entrepreneurs First</a></li>
+            </ul>
+        </section>
+
+        <section class="group">
+            <h2 class="key">2026</h2>
+            <ul class="items">
+                <li>studied CS at <a href="https://warwick.ac.uk/" target="_blank" rel="noopener noreferrer">Warwick</a>, then left after 2 years to work on startups full time</li>
+                <li><s>am</s> was the <strong>President</strong> of the <a href="https://www.warwickcodingsociety.com/" target="_blank" rel="noopener noreferrer">Warwick Coding Society</a>, supported by sponsors like <a href="https://www.jumptrading.com/" target="_blank" rel="noopener noreferrer">Jump Trading</a>, <a href="https://www.hudsonrivertrading.com/" target="_blank" rel="noopener noreferrer">Hudson River Trading</a>, <a href="https://www.janestreet.com/" target="_blank" rel="noopener noreferrer">Jane Street</a> and <a href="https://www.bloomberg.com/" target="_blank" rel="noopener noreferrer">Bloomberg</a></li>
+            </ul>
+        </section>
+
+        <section class="group">
+            <h2 class="key">2025</h2>
+            <ul class="items">
+                <li>joined <a href="https://www.ocadogroup.com/" target="_blank" rel="noopener noreferrer">Ocado Technology</a> as a swe intern, working on autonomous grocery delivery for a company that quietly powers over 100 million households worldwide</li>
+                <li>went to San Francisco for <a href="https://www.linkedin.com/feed/update/urn:li:activity:7343328667348992000/" target="_blank" rel="noopener noreferrer">Y Combinator’s AI Startup School</a></li>
+                <li>went to Madrid for the EF Hackathon, where we built a working <a href="https://www.linkedin.com/feed/update/urn:li:activity:7327749176962826261/" target="_blank" rel="noopener noreferrer">$50 <span class="nowrap">eye-tracking</span> headset</a> out of webcams and a bike helmet</li>
+                <li>explored the world of quantitative trading and finance at <a href="https://www.mlp.com/" target="_blank" rel="noopener noreferrer">Millennium</a>, <a href="https://www.bankofamerica.com/" target="_blank" rel="noopener noreferrer">Bank of America</a> and <a href="https://www.nomura.com/" target="_blank" rel="noopener noreferrer">Nomura</a></li>
+            </ul>
+        </section>
+
+        <section class="group">
+            <h2 class="key"><a class="thoughts" href="blog/index.html">thoughts</a></h2>
+            <ul class="items">
+                <li class="dated"><a href="blog/posts/good-design.html" style="view-transition-name: thought-good-design">good design is a moving target</a> <time datetime="2026-07-30">Jul 2026</time></li>
+                <li class="dated"><a href="blog/posts/saas.html" style="view-transition-name: thought-saas">most saas will die</a> <time datetime="2026-04-02">Apr 2026</time></li>
+            </ul>
+        </section>
+
+        <section class="group say-hi">
+            <h2 class="key">say hi</h2>
+            <ul class="items">
+                <li><a href="https://www.linkedin.com/in/armaan-nagra/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+                <li><a href="mailto:armaan.nagra@warwick.ac.uk">armaan.nagra@warwick.ac.uk</a></li>
+            </ul>
+        </section>
     </main>
 </body>
 </html>
