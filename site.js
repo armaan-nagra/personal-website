@@ -231,6 +231,19 @@
 
     // Photos: a link with class="photo" points straight at an image file. Without this
     // script it simply opens the image; with it, the image opens over the page.
+    // Start fetching the picture as soon as a click looks likely, so it is already
+    // there by the time the lightbox opens.
+    var warmed = {};
+    function warm(event) {
+        var link = event.target.closest && event.target.closest('a.photo');
+        if (!link || warmed[link.href]) return;
+        warmed[link.href] = new Image();
+        warmed[link.href].src = link.href;
+    }
+    document.addEventListener('pointerover', warm);
+    document.addEventListener('touchstart', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+
     document.addEventListener('click', function (event) {
         var link = event.target.closest && event.target.closest('a.photo');
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
