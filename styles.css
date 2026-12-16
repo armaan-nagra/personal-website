@@ -112,14 +112,29 @@ ul {
     display: grid;
     grid-template-columns: var(--key) minmax(0, 1fr);
     align-items: baseline;
-    margin-top: 2em;
+    margin-top: 2.25em;
 }
 
 .group:first-child {
     margin-top: 0;
 }
 
-.group.head + .group {
+/* The story in one breath, under the greeting; everything after it is a list to scan */
+.group.intro {
+    margin-top: 0.55em;
+    color: var(--text);
+}
+
+.group.intro > p {
+    grid-column: 2;
+    text-wrap: pretty;
+}
+
+.group.intro + .group {
+    margin-top: 2.75em;
+}
+
+.group.head + .group:not(.intro) {
     margin-top: 2.75em;
 }
 
@@ -129,7 +144,7 @@ ul {
 
 .items {
     display: grid;
-    row-gap: 0.55em;
+    row-gap: 0.4em;
 }
 
 .items li,
@@ -361,6 +376,10 @@ span[style*="view-transition-name"] {
 
     .group.head > .key {
         margin-bottom: 0;
+    }
+
+    .group.intro > p {
+        grid-column: auto;
     }
 
     .items li:not(.dated) a {
