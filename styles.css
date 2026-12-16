@@ -271,6 +271,60 @@ a:focus-visible,
         scale(var(--pupil));
 }
 
+/* A photo: a link that opens its picture over the page instead of leaving it.
+   The page clears to plain paper and the picture sits in the same column the text
+   does. Click anywhere, or press Esc, to put it away. */
+
+.lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1.5em;
+    border: 0;
+    outline: 0;
+    background-color: var(--paper);
+    place-items: center;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+
+.lightbox[open] {
+    display: grid;
+    opacity: 1;
+}
+
+.lightbox::backdrop {
+    background: none;
+}
+
+.lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 42em); /* the page's own measure */
+    max-height: 100%;
+    min-height: 0;
+    transform: scale(0.97);
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox[open] img {
+    transform: none;
+}
+
+@starting-style {
+    .lightbox[open] {
+        opacity: 0;
+    }
+
+    .lightbox[open] img {
+        transform: scale(0.97);
+    }
+}
+
 /* A thought */
 
 .post .date,
@@ -390,6 +444,11 @@ span[style*="view-transition-name"] {
         column-gap: 1.25em;
     }
 
+    /* The picture keeps the page's margins */
+    .lightbox {
+        padding: 1.375rem;
+    }
+
     .post .date {
         margin-top: 0.15em;
         margin-bottom: 0;
@@ -404,7 +463,9 @@ span[style*="view-transition-name"] {
     :root,
     a,
     .eyes .eye,
-    .eyes.is-shut .eye {
+    .eyes.is-shut .eye,
+    .lightbox,
+    .lightbox img {
         transition: none;
     }
 }

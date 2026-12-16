@@ -228,4 +228,28 @@
         syncChrome();
         blinkNowAndThen();
     });
+
+    // Photos: a link with class="photo" points straight at an image file. Without this
+    // script it simply opens the image; with it, the image opens over the page.
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a.photo');
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!window.HTMLDialogElement) return;
+        event.preventDefault();
+
+        var dialog = document.createElement('dialog');
+        var img = document.createElement('img');
+        var alt = link.getAttribute('data-alt') || '';
+        dialog.className = 'lightbox';
+        dialog.setAttribute('aria-label', alt || 'Photo');
+        img.src = link.href;
+        img.alt = alt;
+        dialog.appendChild(img);
+
+        dialog.addEventListener('click', function () { dialog.close(); });
+        // Leave it in place long enough to fade out
+        dialog.addEventListener('close', function () { setTimeout(function () { dialog.remove(); }, 400); });
+        document.body.appendChild(dialog);
+        dialog.showModal();
+    });
 })();
